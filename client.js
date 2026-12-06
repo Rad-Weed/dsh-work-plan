@@ -213,7 +213,7 @@
        Settings → Appearance → font size stepper instead of a fixed px guess. */
     const CSS = `
 .wp-shell{container-type:inline-size;height:100%;width:100%}
-.wp-root{--wp-fs:var(--dsh-content-font-size,14px);--wp-chev-w:calc((var(--wp-fs) + .5px) * 1.6);--wp-box-w:calc(var(--wp-fs) + 7px);--wp-gap:8px;--wp-row-pad:7px;--wp-step-base:23px;--wp-step-nudge:0px;--wp-hover:color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);--wp-hover-strong:color-mix(in srgb, var(--dsw-alias-label-primary) 15%, transparent);height:100%;overflow:auto;box-sizing:border-box;padding:12px 14px 22px;font-size:var(--wp-fs);line-height:1.6;color:var(--dsw-alias-label-primary)}
+.wp-root{--wp-fs:var(--dsh-content-font-size,14px);--wp-chev-w:calc((var(--wp-fs) + .5px) * 1.6);--wp-box-w:calc(var(--wp-fs) + 7px);--wp-gap:8px;--wp-row-pad:7px;--wp-step-base:calc(var(--wp-fs) * 1.55);--wp-step-nudge:0px;--wp-hover:color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);--wp-hover-strong:color-mix(in srgb, var(--dsw-alias-label-primary) 15%, transparent);height:100%;overflow:auto;box-sizing:border-box;padding:12px 14px 22px;font-size:var(--wp-fs);line-height:1.6;color:var(--dsw-alias-label-primary)}
 .wp-head{display:flex;align-items:center;flex-wrap:wrap;gap:9px;row-gap:6px;padding:2px 2px 12px;position:sticky;top:0;z-index:2;background:var(--dsw-alias-bg-base)}
 .wp-title{font-size:calc(var(--wp-fs) + 1px);font-weight:600;white-space:nowrap}
 .wp-stale{flex:none;height:1.5em;line-height:1.5em;padding:0 7px;border-radius:999px;font-size:calc(var(--wp-fs) - 4px);color:var(--dsw-alias-state-warn-primary);border:1px solid var(--dsw-alias-state-warn-primary);white-space:nowrap}
@@ -229,13 +229,13 @@
 .wp-workref{flex:none;font-size:calc(var(--wp-fs) - 1px);font-weight:700;letter-spacing:.03em;color:var(--dsw-alias-brand-primary);line-height:1.5}
 .wp-worktitle{flex:1 1 8em;min-width:0;font-size:calc(var(--wp-fs) + 2.5px);font-weight:650;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
 .wp-count{flex:none;font-size:calc(var(--wp-fs) - 1.5px);color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
-.wp-parts{display:flex;flex-direction:column;gap:10px;margin-left:9px;padding-left:12px;border-left:1px solid var(--dsw-alias-border-l1)}
+.wp-parts{display:flex;flex-direction:column;gap:10px;margin-left:0;padding-left:18px}
 .wp-part{}
 .wp-part+.wp-part{padding-top:12px}
 .wp-parthead{display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--wp-gap);row-gap:3px;padding:2px 2px 3px}
 .wp-partref{flex:none;font-size:calc(var(--wp-fs) - 2px);font-weight:600;color:var(--dsw-alias-label-secondary);line-height:1.7}
 .wp-parttitle{flex:1 1 6em;min-width:0;font-size:calc(var(--wp-fs) + .5px);font-weight:600;overflow-wrap:anywhere;white-space:normal}
-.wp-steps{display:flex;flex-direction:column;gap:2px;margin-left:16px;padding-left:calc(var(--wp-chev-w) + 2 * var(--wp-gap) + var(--wp-box-w) - var(--wp-step-base) + var(--wp-step-nudge))}
+.wp-steps{display:flex;flex-direction:column;gap:2px;margin-left:0;padding-left:calc(var(--wp-chev-w) + 2 * var(--wp-gap) + var(--wp-box-w) + var(--wp-step-base) + var(--wp-step-nudge))}
 .wp-item{display:flex;gap:9px;align-items:flex-start;padding:5px 7px;border-radius:7px;border:1px solid transparent}
 .wp-item:hover{background:var(--wp-hover)}
 .wp-item[data-busy="true"]{opacity:.55}
@@ -293,16 +293,16 @@
 .wp-hbtn-count{min-width:17px;padding:0 4px;border-radius:999px;background:var(--wp-hover-strong);color:var(--dsw-alias-label-secondary);font-size:calc(var(--wp-fs) - 3px);line-height:17px;text-align:center}
 @media (prefers-reduced-motion: no-preference){.wp-box::after{transition:background .12s ease}}
 @container (max-width: 340px){
-.wp-root{padding:10px 9px 18px;--wp-step-base:17px}
-.wp-parts{margin-left:5px;padding-left:9px;gap:9px}
+.wp-root{padding:10px 9px 18px;--wp-step-base:calc(var(--wp-fs) * 1.25)}
+.wp-parts{margin-left:0;padding-left:13px;gap:9px}
 .wp-steps{margin-left:10px}
 .wp-worktitle{font-size:calc(var(--wp-fs) + 2px)}
 .wp-notebtn{opacity:1}
 .wp-note,.wp-noteedit{margin-left:1.4em}
 }
 @container (max-width: 250px){
-.wp-root{padding:8px 7px 16px;--wp-step-base:13px}
-.wp-parts{margin-left:2px;padding-left:7px}
+.wp-root{padding:8px 7px 16px;--wp-step-base:calc(var(--wp-fs) * 1.05)}
+.wp-parts{margin-left:0;padding-left:10px}
 .wp-steps{margin-left:6px}
 .wp-head{gap:6px}
 .wp-toggle{font-size:calc(var(--wp-fs) - 2px);padding:2px 9px}
@@ -452,8 +452,11 @@
         }
       })
 
-      const toggleCollapse = (key) => {        setCollapsed((current) => {
-          const next = { ...current, [key]: current[key] !== true }
+      // 折叠状态按「会话 + 条目位置」记账，否则 A 会话折起来的 Work1 会把 B 会话的也折起来。
+      const toggleCollapse = (key) => {
+        setCollapsed((current) => {
+          const scoped = `${sessionId}|${key}`
+          const next = { ...current, [scoped]: current[scoped] !== true }
           try {
             localStorage.setItem(COLLAPSE_KEY, JSON.stringify(next))
           } catch { /* storage is optional */ }
@@ -468,8 +471,25 @@
       // stays on screen instead of blanking between turns.
       const usingMirror = liveList.length === 0 && plan.length > 0
       const todos = usingMirror ? plan : liveList
+      // 本轮模型是否真的写过一次清单；没写过就说明屏上是上一轮的计划。
+      const [liveWrote, setLiveWrote] = React.useState(false)
       const sessionId = typeof props.sessionId === 'string' ? props.sessionId : ''
       const readOnly = sessionId === ''
+
+      // 切换会话时必须立刻清空上一个会话的显示状态：否则新会话自己的查询还没回来之前，
+      // 面板会拿旧值先画一帧；新会话本来没有清单时，旧清单会一直挂着（看起来像"串会话"）。
+      React.useEffect(() => {
+        setPlan([])
+        setTicks({})
+        setQuestions({})
+        setNotes({})
+        setOverrides({})
+        setBusy({})
+        setError('')
+        setAsk(null)
+        setEditing(null)
+        setLiveWrote(false)
+      }, [sessionId])
 
       // Opening a Session replays its projection in more than one frame; hold the "no plan yet"
       // state for a beat so the panel does not flash an empty body before the first frame lands.
@@ -496,6 +516,15 @@
           .catch(() => {})
         return () => { alive = false }
       }, [sessionId, readOnly])
+
+      // 任何一次新的投影列表都算"本轮写过"，标签随之消失。
+      const liveSignature = React.useMemo(
+        () => liveList.map((item) => `${item?.status ?? ''}:${item?.content ?? ''}`).join('|'),
+        [liveList],
+      )
+      React.useEffect(() => {
+        if (liveSignature !== '') setLiveWrote(true)
+      }, [liveSignature])
 
       // Drop an optimistic status once the projection reports the same value.
       React.useEffect(() => {
@@ -674,10 +703,10 @@
 
       const header = h('div', { className: 'wp-head' },
         h('span', { className: 'wp-title' }, TITLE),
-        usingMirror
+        (!liveWrote && todos.length > 0) || usingMirror
           ? h('span', {
             className: 'wp-stale',
-            title: '模型这一轮还没写清单，先显示上一轮的；模型一写入就会替换',
+            title: '屏上是上一轮的计划；模型这一轮重新写清单后，这个标签会自动消失',
           }, '上一轮')
           : null,
         counts.total > 0 ? h('span', { className: 'wp-progress' }, `${counts.done}/${counts.total}`) : null,
@@ -728,7 +757,7 @@
             : work.loose
           if (parts.length === 0 && loose.length === 0) return null
           const workTally = workCounts(work)
-          const workCollapsed = collapsed[workKey] === true
+          const workCollapsed = collapsed[`${sessionId}|${workKey}`] === true
           return h('section', { className: 'wp-work', key: workKey },
             h('div', { className: 'wp-workhead' },
               h(Chevron, {
@@ -752,7 +781,7 @@
                 parts.map((part, partIndex) => {
                   const partKey = `${workKey}p${partIndex}`
                   const tally = partCounts(part)
-                  const partCollapsed = collapsed[partKey] === true
+                  const partCollapsed = collapsed[`${sessionId}|${partKey}`] === true
                   return h('div', { className: 'wp-part', key: partKey },
                     h('div', { className: 'wp-parthead' },
                       h(Chevron, {
@@ -789,7 +818,7 @@
           ? h('div', { className: 'wp-note-foot wp-note-warn' }, `${counts.other} 条没有 Work/Part/Step 前缀，已放进「未分组」`)
           : null,
         h('div', { className: 'wp-legend' },
-          h('span', null, h('span', { className: 'wp-legend-dot wp-legend-ai' }, '✓'), 'AI 完成'),
+          h('span', null, h('span', { className: 'wp-legend-dot wp-legend-ai' }, '✓'), 'AI 完成（自动勾）'),
           h('span', null, h('span', { className: 'wp-legend-dot wp-legend-hu' }, '✓'), '你完成'),
           h('span', null, h('span', { className: 'wp-legend-dot wp-legend-run' }, '●'), '进行中'),
           h('span', null, h('span', { className: 'wp-legend-dot wp-legend-q' }, '?'), '右键标疑问'),
@@ -814,6 +843,10 @@
         const sessionId = typeof props.sessionId === 'string' ? props.sessionId : ''
         const hasPlan = Array.isArray(value) && value.length > 0
         const askSeen = React.useRef(null)
+        // 换会话时忘掉上一个会话记住的问题 id，否则新会话里同名 id 的卡片不会自动弹出。
+        React.useEffect(() => {
+          askSeen.current = null
+        }, [sessionId])
         // A parked question must reach the user even when the panel is closed.
         React.useEffect(() => {
           if (sessionId === '') return undefined
