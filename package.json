@@ -1,0 +1,54 @@
+{
+  "name": "dsh-work-plan",
+  "version": "0.3.1",
+  "description": "DeepSeek Harness 右侧栏三级待办：Work/Part/Step 组树、打勾写回、疑问标记、逐条备注、plan_ask 拍板问答。",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rad-Weed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rad-Weed/dsh-work-plan.git"
+  },
+  "homepage": "https://github.com/Rad-Weed/dsh-work-plan#readme",
+  "bugs": {
+    "url": "https://github.com/Rad-Weed/dsh-work-plan/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "todo",
+    "plan",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
