@@ -1,11 +1,11 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-work-plan',
+  id: 'dsh-work-plan',
   factory(require) {
     const React = require('react')
     const h = React.createElement
 
     /** This implementation's identity in the right-Sidebar tab system. */
-    const TAB_ID = '@local/dsh-work-plan'
+    const TAB_ID = 'dsh-work-plan'
     /** Page kind opened by the guide entry. */
     const KIND = 'workplan'
     /** Everything the user reads. */
@@ -452,8 +452,11 @@ window.__ModuleLoader__.load({
         }
       })
 
-      const toggleCollapse = (key) => {        setCollapsed((current) => {
-          const next = { ...current, [key]: current[key] !== true }
+      // 折叠状态按「会话 + 条目位置」记账，否则 A 会话折起来的 Work1 会把 B 会话的也折起来。
+      const toggleCollapse = (key) => {
+        setCollapsed((current) => {
+          const scoped = `${sessionId}|${key}`
+          const next = { ...current, [scoped]: current[scoped] !== true }
           try {
             localStorage.setItem(COLLAPSE_KEY, JSON.stringify(next))
           } catch { /* storage is optional */ }
@@ -472,6 +475,21 @@ window.__ModuleLoader__.load({
       const [liveWrote, setLiveWrote] = React.useState(false)
       const sessionId = typeof props.sessionId === 'string' ? props.sessionId : ''
       const readOnly = sessionId === ''
+
+      // 切换会话时必须立刻清空上一个会话的显示状态：否则新会话自己的查询还没回来之前，
+      // 面板会拿旧值先画一帧；新会话本来没有清单时，旧清单会一直挂着（看起来像"串会话"）。
+      React.useEffect(() => {
+        setPlan([])
+        setTicks({})
+        setQuestions({})
+        setNotes({})
+        setOverrides({})
+        setBusy({})
+        setError('')
+        setAsk(null)
+        setEditing(null)
+        setLiveWrote(false)
+      }, [sessionId])
 
       // Opening a Session replays its projection in more than one frame; hold the "no plan yet"
       // state for a beat so the panel does not flash an empty body before the first frame lands.
@@ -739,7 +757,7 @@ window.__ModuleLoader__.load({
             : work.loose
           if (parts.length === 0 && loose.length === 0) return null
           const workTally = workCounts(work)
-          const workCollapsed = collapsed[workKey] === true
+          const workCollapsed = collapsed[`${sessionId}|${workKey}`] === true
           return h('section', { className: 'wp-work', key: workKey },
             h('div', { className: 'wp-workhead' },
               h(Chevron, {
@@ -763,7 +781,7 @@ window.__ModuleLoader__.load({
                 parts.map((part, partIndex) => {
                   const partKey = `${workKey}p${partIndex}`
                   const tally = partCounts(part)
-                  const partCollapsed = collapsed[partKey] === true
+                  const partCollapsed = collapsed[`${sessionId}|${partKey}`] === true
                   return h('div', { className: 'wp-part', key: partKey },
                     h('div', { className: 'wp-parthead' },
                       h(Chevron, {
@@ -825,6 +843,10 @@ window.__ModuleLoader__.load({
         const sessionId = typeof props.sessionId === 'string' ? props.sessionId : ''
         const hasPlan = Array.isArray(value) && value.length > 0
         const askSeen = React.useRef(null)
+        // 换会话时忘掉上一个会话记住的问题 id，否则新会话里同名 id 的卡片不会自动弹出。
+        React.useEffect(() => {
+          askSeen.current = null
+        }, [sessionId])
         // A parked question must reach the user even when the panel is closed.
         React.useEffect(() => {
           if (sessionId === '') return undefined
