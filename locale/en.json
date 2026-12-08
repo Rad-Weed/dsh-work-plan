@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Our todos",
+    "description": "Right-sidebar todo panel: groups the agent's list into W1/W2 work blocks and P1/P2 subtasks, marks the H1 steps you run yourself, and lets you tick items off.",
+    "detail": "docs/DETAIL.md"
+  }
+}

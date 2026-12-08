@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Work plan">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#247bbf"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 22.5l3.4 3.4 6-6"/>
+    <path d="M34 21h12"/>
+    <path d="M18 37.5l3.4 3.4 6-6"/>
+    <path d="M34 36h12"/>
+  </g>
+  <g fill="#9fd0f5">
+    <circle cx="20.5" cy="47.5" r="2.6"/>
+  </g>
+  <g stroke="#9fd0f5" stroke-width="3.4" stroke-linecap="round">
+    <path d="M28 47.5h18"/>
+  </g>
+</svg>
